@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Editar Catequizado</h1>
+
+  <form class="card" method="post">
+    <div class="grid">
+      <label>
+        Nombres
+        <input name="nombres" value="{{ catequizado.nombres }}" required>
+      </label>
+      <label>
+        Apellidos
+        <input name="apellidos" value="{{ catequizado.apellidos }}" required>
+      </label>
+      <label>
+        Documento de identidad
+        <input name="documentoIdentidad" value="{{ catequizado.documentoIdentidad }}" required>
+      </label>
+      <label>
+        Fecha de nacimiento
+        <input name="fechaNacimiento" type="date" value="{{ catequizado.fechaNacimiento }}">
+      </label>
+      <label>
+        Fe de bautismo entregada
+        <select name="feBautismoEntregada">
+          <option value="0" {% if not catequizado.feBautismoEntregada %}selected{% endif %}>No</option>
+          <option value="1" {% if catequizado.feBautismoEntregada %}selected{% endif %}>Sí</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit">Guardar cambios</button>
+      <a class="btn secondary" href="{{ url_for('list_catequizados') }}">Volver</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Reportes / Consultas principales</h1>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-num">{{ total }}</div>
+      <div class="kpi-label">Total catequizados</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">{{ con_fe }}</div>
+      <div class="kpi-label">Con fe entregada</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">{{ sin_fe }}</div>
+      <div class="kpi-label">Sin fe entregada</div>
+    </div>
+  </div>
+
+  <h2>Búsqueda por documento</h2>
+  <form class="card" method="get">
+    <label>
+      Documento (cédula)
+      <input name="q" value="{{ q }}" placeholder="Ej: 1712345678">
+    </label>
+    <div class="actions">
+      <button class="btn" type="submit">Buscar</button>
+      <a class="btn secondary" href="{{ url_for('reportes') }}">Limpiar</a>
+    </div>
+  </form>
+
+  {% if q %}
+    <h3>Resultado</h3>
+    {% if encontrado %}
+      <div class="card">
+        <p><b>Nombres:</b> {{ encontrado.nombres }}</p>
+        <p><b>Apellidos:</b> {{ encontrado.apellidos }}</p>
+        <p><b>Documento:</b> {{ encontrado.documentoIdentidad }}</p>
+        <p><b>Fecha Nacimiento:</b> {{ encontrado.fechaNacimiento }}</p>
+        <p><b>Fe bautismo:</b> {{ "Sí" if encontrado.feBautismoEntregada else "No" }}</p>
+      </div>
+    {% else %}
+      <p class="muted">No se encontró ningún registro con ese documento.</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}
